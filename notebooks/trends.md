@@ -52,7 +52,7 @@ def series(ax, m, groups=("female", "all", "male")):
     for g in groups:
         s = est[(est.measure == m) & (est.group == g)]
         ax.fill_between(s.year, s.lo, s.hi, color=COLORS[g], alpha=0.15, lw=0)
-        ax.plot(s.year, s.pct, "o-", color=COLORS[g], ms=3.5, lw=1.5, label={"all": "All students"}.get(g, g.capitalize()))
+        ax.plot(s.year, s.pct, "o-", color=COLORS[g], ms=3.5, lw=1.5, label={"all": "All students", "female": "Girls", "male": "Boys"}[g])
     ax.set_xlim(s.year.min() - 1, 2026)
     ax.grid(axis="y", alpha=0.3)
     for side in ("top", "right"):
@@ -66,7 +66,7 @@ ax.set_ylabel("Percent of high school students")
 ax.set_ylim(0, 60)
 ax.set_title("Felt so sad or hopeless almost every day for two weeks\nthat they stopped usual activities (past 12 months)", fontsize=10, loc="left")
 ax.legend(frameon=False, loc="upper left")
-ax.text(2026, 1, "CDC national YRBS via pdt-yrbss; 95% CIs", ha="right", fontsize=7, color="0.4")
+ax.text(2026, 1, "Source: CDC Youth Risk Behavior Survey, high school students. Bands: 95% intervals", ha="right", fontsize=7, color="0.4")
 fig.tight_layout()
 fig.savefig("../figures/f1_sadness.png", dpi=150)
 ```
@@ -81,7 +81,7 @@ for ax, m in zip(axes.flat, ["considered", "plan", "attempt", "poor_mh"]):
     ax.set_ylim(0, None)
 axes[0, 0].legend(frameon=False, fontsize=8)
 axes[1, 1].set_xticks([2021, 2023, 2025])
-fig.text(0.99, 0.005, "Each panel starts at its measure's first year. CDC national YRBS via pdt-yrbss; 95% CIs",
+fig.text(0.99, 0.005, "Each panel starts in the first year the question was asked. Source: CDC Youth Risk Behavior Survey. Bands: 95% intervals",
          ha="right", fontsize=7, color="0.4")
 fig.tight_layout()
 fig.savefig("../figures/f2_suicide_poor_mh.png", dpi=150)
@@ -130,7 +130,7 @@ labels = ["Never", "Rarely", "Sometimes", "Most of the time", "Always"]
 shares = []
 for (y, s), g in q.groupby(["year", "sex"]):
     w = g.groupby("q84").design_weight.sum()
-    shares.append((w / w.sum() * 100).rename((y, {1: "Female", 2: "Male"}[s])))
+    shares.append((w / w.sum() * 100).rename((y, {1: "Girls", 2: "Boys"}[s])))
 sh = pd.DataFrame(shares).fillna(0)
 sh.columns = labels
 fig, ax = plt.subplots(figsize=(7, 3.6))
@@ -141,7 +141,8 @@ for c, col in zip(labels, cols):
     ax.barh(ylab, sh[c], left=left, color=col, label=c)
     left += sh[c].to_numpy()
 ax.invert_yaxis()
-ax.set_xlabel("Percent (weighted)")
+ax.set_xlabel("Percent of students")
+ax.set_title("How often was your mental health not good in the past 30 days?", fontsize=10, loc="left", pad=22)
 ax.legend(ncol=5, fontsize=7, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 for side in ("top", "right"):
     ax.spines[side].set_visible(False)
@@ -243,7 +244,7 @@ for ax, m in zip(axes, ["sad", "considered"]):
         ax.spines[side].set_visible(False)
 axes[0].set_ylabel("Percent of high school students")
 axes[0].legend(frameon=False, fontsize=8)
-fig.text(0.99, 0.01, "LGBQ+: gay, lesbian, bisexual, questioning or another identity. CDC national YRBS via pdt-yrbss; 95% CIs",
+fig.text(0.99, 0.01, "LGBQ+: gay, lesbian, bisexual, questioning or another identity. Source: CDC Youth Risk Behavior Survey. Bars: 95% intervals",
          ha="right", fontsize=7, color="0.4")
 fig.tight_layout(rect=(0, 0.03, 1, 1))
 fig.savefig("../figures/f4_identity.png", dpi=150)
