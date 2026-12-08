@@ -15,7 +15,13 @@ All entries were found against pdt-yrbss 6a32163 (sadc-2023), with toolkit v0.5.
 | [#7](https://github.com/AllenDowney/pdt-yrbss/issues/7) | 2026-12-08 | No group or subject gathers the mental-health items: sadness and suicide are under "Unintentional Injuries and Violence", poor mental health under "Other Topics" | read the release shard | open |
 | [#8](https://github.com/AllenDowney/pdt-yrbss/issues/8) | 2026-12-08 | The design caution doesn't say PSU codes repeat across strata within a year: 4 codes in 1991 and 7 in 2023 appear in more than one stratum. Code that keys clusters by `design_psu` alone merges clusters and understates the variance. Found by checking a reviewer's point | cluster = (year, stratum, PSU) in `yrbs/design.py` | open |
 
-Not filed: 2025 isn't in the repo yet (sadc-2023 holds 1991–2023). Orange is adding sadc-2025 now. Until then the analysis builds on sadc-2023.
+Not filed on pdt-yrbss, for main to triage as a toolkit issue:
+
+| Found | Problem | Workaround in the code | Status |
+|---|---|---|---|
+| 2026-12-08 | **Load during a rebuild.** A default `load` (no `releases`), run while orange was writing sadc-2025 into the clone, returned the rows with every outcome null and no error or caution. The notebook failed later with a `KeyError`, far from the cause. Red saw something similar on pdt-brfss. Expected: `load` refuses, or warns, when a release's files are incomplete or don't match its manifest | the notebooks assert that `git status` shows no uncommitted changes under `data/` and `metadata/` in the clone before loading | logged for main |
+
+2025: sadc-2025 landed in pdt-yrbss at a34fe68 (views feb8b7f). The notebooks use it; gate G2 (1991–2023 identical to sadc-2023's) passes.
 
 ## What worked
 

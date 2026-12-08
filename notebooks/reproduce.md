@@ -12,7 +12,7 @@ jupyter:
 
 # Reproduce CDC's published figures
 
-Before any analysis: do the measures loaded from pdt-yrbss, with this repo's design-based intervals, give CDC's published prevalence, intervals and unweighted Ns? The reference is CDC's Youth Health in Focus 2025 technical notes, Table 56 (2015–2025; see `reference/README.md`). This notebook uses sadc-2023 for 2015–2023; 2025 is added when pdt-yrbss has sadc-2025.
+Before any analysis: do the measures loaded from pdt-yrbss, with this repo's design-based intervals, give CDC's published prevalence, intervals and unweighted Ns? The reference is CDC's Youth Health in Focus 2025 technical notes, Table 56 (2015–2025; see `reference/README.md`). It uses the current release, sadc-2025 (1991–2025), and checks gate G2: every 1991–2023 estimate from sadc-2025 equals sadc-2023's.
 
 ```python
 import sys, subprocess
@@ -22,8 +22,10 @@ import pandas as pd
 from yrbs.measures import MEASURES, REPO, load_measures, by_year
 
 commit = subprocess.run(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-# Pinned to sadc-2023 while sadc-2025 is uncommitted work in the clone; 2025 is added when it lands.
-d, result = load_measures(releases="sadc-2023")
+dirty = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "data", "metadata"], capture_output=True, text=True).stdout.strip()
+assert not dirty, "pdt-yrbss has uncommitted data or metadata"
+d, result = load_measures()
+assert d.year.max() == 2025, "needs sadc-2025"
 print("pdt-yrbss", commit, "| releases:", sorted(d.release.unique()), "| years:", d.year.min(), "-", d.year.max(), "| rows:", len(d))
 ```
 
@@ -43,13 +45,29 @@ cmp_["pct_round"] = cmp_.pct.round()
 cmp_["lo_round"], cmp_["hi_round"] = cmp_.lo.round(), cmp_.hi.round()
 cmp_["match"] = ((cmp_.pct_round == cmp_.pct_cdc) & (cmp_.lo_round == cmp_.lo_cdc)
                  & (cmp_.hi_round == cmp_.hi_cdc) & (cmp_.n == cmp_.n_cdc))
-show = cmp_[cmp_.year < 2025][["measure", "year", "pct_cdc", "pct", "lo_cdc", "lo", "hi_cdc", "hi", "n_cdc", "n", "match"]]
+show = cmp_[["measure", "year", "pct_cdc", "pct", "lo_cdc", "lo", "hi_cdc", "hi", "n_cdc", "n", "match"]]
 show.round(2)
 ```
 
 ```python
 print(f"{show.match.sum()} of {len(show)} rows match CDC's rounded prevalence, interval and N exactly")
 show[~show.match].round(2)
+```
+
+## Gate G2: sadc-2025 against sadc-2023 for 1991–2023
+
+Estimates, intervals and Ns for every measure and year, overall and by sex, from each release. A difference would mean CDC re-weighted or re-coded earlier years.
+
+```python
+d23, _ = load_measures(releases="sadc-2023")
+def table(frame):
+    t = pd.concat([by_year(frame, m, g) for m in MEASURES for g in (None, "sex")]).drop(columns="_est")
+    return t[t.year <= 2023].set_index(["measure", "group", "year"]).sort_index()
+a, b = table(d), table(d23)
+assert a.index.equals(b.index)
+gap = (a[["pct", "lo", "hi"]] - b[["pct", "lo", "hi"]]).abs().max().max()
+assert gap < 1e-9 and (a.n == b.n).all(), f"G2 fails: max gap {gap}"
+print(f"G2 passes: {len(a)} estimates equal (max abs difference {gap:.1e} points; Ns identical)")
 ```
 
 ## Earlier years

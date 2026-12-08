@@ -1,0 +1,16 @@
+measure,group,2025,vs 2023,vs 2021,vs 2019,vs 2015,vs 2011,reading
+Persistent sadness or hopelessness,all,33.3,"-6.4 (-9.4, -3.5)","-9.1 (-11.6, -6.6)","-3.4 (-6.1, -0.8)","+3.4 (+0.6, +6.3)","+4.8 (+2.4, +7.3)",turned around
+Persistent sadness or hopelessness,female,43.4,"-9.2 (-13.3, -5.0)","-13.2 (-17.0, -9.3)","-3.2 (-7.2, +0.8) ns","+3.7 (-1.1, +8.4) ns","+7.5 (+3.7, +11.3)",turned around
+Persistent sadness or hopelessness,male,23.9,"-3.8 (-6.6, -1.0)","-4.7 (-7.2, -2.2)","-2.9 (-5.5, -0.3)","+3.6 (+1.1, +6.1)","+2.4 (-0.2, +5.0) ns",turned around
+Seriously considered suicide,all,14.5,"-6.0 (-8.1, -3.8)","-7.7 (-9.3, -6.1)","-4.3 (-5.9, -2.6)","-3.3 (-4.8, -1.7)","-1.3 (-2.7, +0.0) ns",turned around
+Seriously considered suicide,female,18.2,"-8.9 (-12.0, -5.8)","-11.8 (-14.2, -9.4)","-5.9 (-8.6, -3.2)","-5.2 (-7.9, -2.5)","-1.1 (-3.3, +1.1) ns",turned around
+Seriously considered suicide,male,11.0,"-3.1 (-5.3, -0.8)","-3.3 (-5.0, -1.6)","-2.3 (-4.1, -0.5)","-1.2 (-3.0, +0.5) ns","-1.5 (-3.2, +0.2) ns",turned around
+Made a suicide plan,all,12.5,"-3.9 (-6.3, -1.5)","-5.1 (-6.8, -3.4)","-3.2 (-4.8, -1.7)","-2.1 (-3.7, -0.5)","-0.3 (-1.6, +1.0) ns",turned around
+Made a suicide plan,female,15.4,"-5.8 (-8.9, -2.8)","-8.2 (-10.5, -6.0)","-4.6 (-6.9, -2.3)","-4.0 (-6.7, -1.4)","+0.4 (-1.6, +2.4) ns",turned around
+Made a suicide plan,male,9.9,"-2.0 (-4.5, +0.5) ns","-1.8 (-3.6, +0.0) ns","-1.5 (-3.2, +0.3) ns","+0.0 (-1.7, +1.8) ns","-0.9 (-2.7, +0.9) ns",no clear change
+Attempted suicide,all,6.4,"-3.1 (-4.4, -1.8)","-3.8 (-4.9, -2.7)","-2.6 (-3.8, -1.3)","-2.2 (-3.4, -1.0)","-1.4 (-2.4, -0.4)",turned around
+Attempted suicide,female,7.8,"-4.8 (-6.7, -2.8)","-5.5 (-7.3, -3.6)","-3.2 (-5.1, -1.3)","-3.7 (-6.1, -1.4)","-1.9 (-3.5, -0.3)",turned around
+Attempted suicide,male,4.9,"-1.4 (-2.8, -0.0)","-1.7 (-2.8, -0.5)","-1.7 (-3.2, -0.2)","-0.6 (-1.7, +0.6) ns","-0.9 (-2.0, +0.3) ns",turned around
+"Poor mental health, most of the time or always",all,23.3,"-5.3 (-8.0, -2.6)","-6.0 (-8.5, -3.5)",,,,turned around
+"Poor mental health, most of the time or always",female,31.2,"-7.5 (-11.6, -3.5)","-9.5 (-13.4, -5.7)",,,,turned around
+"Poor mental health, most of the time or always",male,15.7,"-3.1 (-5.5, -0.8)","-2.4 (-4.4, -0.4)",,,,"fell, not monotone"
