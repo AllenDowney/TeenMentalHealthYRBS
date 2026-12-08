@@ -13,6 +13,7 @@ All entries were found against pdt-yrbss 6a32163 (sadc-2023), with toolkit v0.5.
 | [#5](https://github.com/AllenDowney/pdt-yrbss/issues/5) | 2026-12-08 | The labels of `age`, `sex` and `grade` are code keys ("1=female, 2=male") | none needed | open |
 | [#6](https://github.com/AllenDowney/pdt-yrbss/issues/6) | 2026-12-08 | `agent/index.md` lists ten `sadc-2021` group shards with 0 variables each | none needed | open |
 | [#7](https://github.com/AllenDowney/pdt-yrbss/issues/7) | 2026-12-08 | No group or subject gathers the mental-health items: sadness and suicide are under "Unintentional Injuries and Violence", poor mental health under "Other Topics" | read the release shard | open |
+| [#8](https://github.com/AllenDowney/pdt-yrbss/issues/8) | 2026-12-08 | The design caution doesn't say PSU codes repeat across strata within a year: 4 codes in 1991 and 7 in 2023 appear in more than one stratum. Code that keys clusters by `design_psu` alone merges clusters and understates the variance. Found by checking a reviewer's point | cluster = (year, stratum, PSU) in `yrbs/design.py` | open |
 
 Not filed: 2025 isn't in the repo yet (sadc-2023 holds 1991–2023). Orange is adding sadc-2025 now. Until then the analysis builds on sadc-2023.
 
