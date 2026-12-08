@@ -1,3 +1,25 @@
 # Issues for pdt-yrbss
 
 Each entry: date, what was asked, what came back, what was expected, evidence, workaround, status (open / filed as #N / fixed in data release ...).
+
+All entries were found against pdt-yrbss 6a32163 (sadc-2023), with toolkit v0.5.0, loading from the local clone. The full text of each is in its GitHub issue.
+
+| # | Filed | Problem | Workaround in the code | Status |
+|---|---|---|---|---|
+| [#1](https://github.com/AllenDowney/pdt-yrbss/issues/1) | 2026-12-08 | CDC's `qn` recodes for a suicide plan, an attempt and poor mental health (`qn28`, `qn29`, the `q84` recode) aren't in the slice; only `qn26` and `qn27` are | `q28 == "1"`; `q29 >= "2"`; `q84 in {"4","5"}`. These reproduce CDC's 2023 figures (16.4, 9.5, 28.5 against 16, 9, 29) | open |
+| [#2](https://github.com/AllenDowney/pdt-yrbss/issues/2) | 2026-12-08 | Missing items: injury from an attempt (`qn30`), sexual identity, bullying at school and electronic bullying | none; left out of the analysis | open |
+| [#3](https://github.com/AllenDowney/pdt-yrbss/issues/3) | 2026-12-08 | `q26`, `q28`, `q29` and `q84` load as text (`'1'`, `'2'`); the `qn` recodes load as `Int64` | compare with string codes; `pd.to_numeric` where order matters | open |
+| [#4](https://github.com/AllenDowney/pdt-yrbss/issues/4) | 2026-12-08 | `load` cautions "labels_changed" for `q28` and `q29`, then says the wording and options are the same; `q26` and `q27`, renumbered the same way, get no caution | none needed | open |
+| [#5](https://github.com/AllenDowney/pdt-yrbss/issues/5) | 2026-12-08 | The labels of `age`, `sex` and `grade` are code keys ("1=female, 2=male") | none needed | open |
+| [#6](https://github.com/AllenDowney/pdt-yrbss/issues/6) | 2026-12-08 | `agent/index.md` lists ten `sadc-2021` group shards with 0 variables each | none needed | open |
+| [#7](https://github.com/AllenDowney/pdt-yrbss/issues/7) | 2026-12-08 | No group or subject gathers the mental-health items: sadness and suicide are under "Unintentional Injuries and Violence", poor mental health under "Other Topics" | read the release shard | open |
+
+Not filed: 2025 isn't in the repo yet (sadc-2023 holds 1991–2023). Orange is adding sadc-2025 now. Until then the analysis builds on sadc-2023.
+
+## What worked
+
+Notes for the round, not issues:
+
+- `load` with no `waves` took only sadc-2023, not the superseded sadc-2021, so no year came back twice.
+- The report's design caution explained the scaled weights and the recurring stratum codes. That's what a pooled model needs.
+- The 2023 figures reproduce CDC's from the loaded data on the first try.
