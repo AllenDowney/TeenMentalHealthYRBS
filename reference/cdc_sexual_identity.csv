@@ -1,0 +1,11 @@
+measure,year,group,pct,lo,hi,source
+sad,2023,heterosexual,31.4,29.8,33.0,mmwr_su7304a9_table2
+poor_mh,2023,heterosexual,21.5,20.1,22.9,mmwr_su7304a9_table2
+considered,2023,heterosexual,13.0,12.1,14.1,mmwr_su7304a9_table2
+attempt,2023,heterosexual,6.0,5.2,6.8,mmwr_su7304a9_table2
+sad,2023,LGBQ+,65.7,63.0,68.3,mmwr_su7304a9_table2
+poor_mh,2023,LGBQ+,53.5,50.8,56.1,mmwr_su7304a9_table2
+considered,2023,LGBQ+,41.0,38.2,43.9,mmwr_su7304a9_table2
+attempt,2023,LGBQ+,19.7,17.8,21.8,mmwr_su7304a9_table2
+sad,2021,heterosexual,35,,,dstr_2011_2021_p63
+sad,2021,LGBQ+,69,,,dstr_2011_2021_p63

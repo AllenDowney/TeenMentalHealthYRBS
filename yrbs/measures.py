@@ -30,17 +30,31 @@ MEASURES = {
     # pdt-yrbss #1: no recode; CDC codes most of the time or always (4, 5) versus the rest.
     "poor_mh": (["q84"], lambda d: d["q84"].map({"1": False, "2": False, "3": False, "4": True, "5": True}),
                 "Poor mental health, most of the time or always"),
+    # Added to pdt-yrbss for #2 (commit 4edba86). CDC's qn30: "yes" out of all who answered,
+    # including "did not attempt".
+    "injured": (["qn30"], _qn("qn30"), "Injured in a suicide attempt"),
 }
 
 
-def load_measures(**kwargs):
+# Breakdowns: column -> {code: label}. sexid2 is CDC's computed sexual identity (2021 on).
+GROUPS = {
+    "sex": {1: "female", 2: "male"},
+    "sexid2": {1: "heterosexual", 2: "gay, lesbian or bisexual", 3: "other or questioning"},
+    # CDC's grouping in MMWR Suppl 73(4) and the Data Summary & Trends reports: LGBQ+ = sexid2 2 or 3.
+    "identity": {1: "heterosexual", 2: "LGBQ+"},
+}
+
+
+def load_measures(extra=(), **kwargs):
     """Load the measures' variables with the design, and add one boolean column per measure."""
     from pdt import load
-    names = ["sex", "grade"] + sorted({v for vs, _, _ in MEASURES.values() for v in vs})
+    names = ["sex", "grade", *extra] + sorted({v for vs, _, _ in MEASURES.values() for v in vs})
     result = load(REPO, names, table="national", design=True, **kwargs)
     d = result.data
     for m, (_, rule, _) in MEASURES.items():
         d[m] = rule(d).astype("boolean")
+    if "sexid2" in d:
+        d["identity"] = pd.to_numeric(d.sexid2).map({1: 1, 2: 2, 3: 2}).astype("Int64")
     return d, result
 
 
@@ -50,8 +64,10 @@ def by_year(d, measure, group=None):
     for year, g in d.groupby("year"):
         if g[measure].notna().sum() == 0:
             continue
+        if group is not None and g[group].notna().sum() == 0:
+            continue
         doms = [("all", None)] if group is None else [
-            (lab, g[group] == code) for code, lab in ((1, "female"), (2, "male"))]
+            (lab, pd.to_numeric(g[group]) == code) for code, lab in GROUPS[group].items()]
         for lab, dom in doms:
             e = proportion(g, measure, domain=dom)
             lo, hi = e.ci()

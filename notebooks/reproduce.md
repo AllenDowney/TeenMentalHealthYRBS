@@ -24,7 +24,7 @@ from yrbs.measures import MEASURES, REPO, load_measures, by_year
 commit = subprocess.run(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 dirty = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "data", "metadata"], capture_output=True, text=True).stdout.strip()
 assert not dirty, "pdt-yrbss has uncommitted data or metadata"
-d, result = load_measures()
+d, result = load_measures(extra=["sexid2"])
 assert d.year.max() == 2025, "needs sadc-2025"
 print("pdt-yrbss", commit, "| releases:", sorted(d.release.unique()), "| years:", d.year.min(), "-", d.year.max(), "| rows:", len(d))
 ```
@@ -52,6 +52,28 @@ show.round(2)
 ```python
 print(f"{show.match.sum()} of {len(show)} rows match CDC's rounded prevalence, interval and N exactly")
 show[~show.match].round(2)
+```
+
+## By sexual identity, against CDC's published figures
+
+CDC's 2025 tables have no breakdown by sexual identity, so the check is against 2023 (MMWR Suppl 73(4), Table 2) and 2021 (Data Summary & Trends Report). CDC's "LGBQ+" is `sexid2` 2 or 3 (`identity` here).
+
+```python
+from yrbs.design import proportion
+ref_id = pd.read_csv("../reference/cdc_sexual_identity.csv")
+lab = {1: "heterosexual", 2: "LGBQ+"}
+out = []
+for _, r in ref_id.iterrows():
+    g = d[d.year == r.year]
+    code = {v: k for k, v in lab.items()}[r.group]
+    e = proportion(g, r.measure, domain=g.identity == code)
+    lo, hi = e.ci()
+    nd = 0 if r.year == 2021 else 1
+    ok = round(100 * e.est, nd) == r.pct and (pd.isna(r.lo) or (round(100 * lo, nd) == r.lo and round(100 * hi, nd) == r.hi))
+    out.append({**r.to_dict(), "here": round(100 * e.est, 2), "here_lo": round(100 * lo, 2), "here_hi": round(100 * hi, 2), "match": ok})
+out = pd.DataFrame(out)
+print(f"{out.match.sum()} of {len(out)} match")
+out
 ```
 
 ## Gate G2: sadc-2025 against sadc-2023 for 1991–2023

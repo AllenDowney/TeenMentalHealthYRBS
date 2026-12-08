@@ -27,7 +27,7 @@ RELEASES = "current"     # sadc-2025: 1991-2025
 commit = subprocess.run(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 dirty = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "data", "metadata"], capture_output=True, text=True).stdout.strip()
 assert not dirty, "pdt-yrbss has uncommitted data or metadata"
-d, result = load_measures(releases=RELEASES)
+d, result = load_measures(releases=RELEASES, extra=["sexid2", "q65"])
 assert d.year.max() == 2025, "needs sadc-2025"
 print("pdt-yrbss", commit, "(uncommitted changes)" if dirty else "", "| releases:", sorted(d.release.unique()),
       "| years:", d.year.min(), "-", d.year.max())
@@ -165,6 +165,100 @@ for m in MEASURES:
     bound.append({"measure": LABEL[m], "drop 2023-25": round(drop, 1),
                   "nonrespondent gap needed (points)": round(drop / (1 - r25), 1)})
 pd.DataFrame(bound)
+```
+
+## By sexual identity, 2021–2025
+
+The combined file has sexual identity from 2021 only. Groups follow CDC: heterosexual, and LGBQ+ (gay, lesbian, bisexual, questioning, or another identity; `sexid2` 2 or 3). The reproduce notebook checks this grouping against CDC's 2021 and 2023 figures. Transgender identity isn't used: see below.
+
+```python
+ID = ("heterosexual", "LGBQ+")
+eid = pd.concat([by_year(d[d.year >= 2021], m, "identity") for m in MEASURES], ignore_index=True)
+eid.pivot_table(index=["measure", "group"], columns="year", values="pct").round(1)
+```
+
+Changes to 2025, in percentage points with 95% intervals:
+
+```python
+from scipy import stats
+rows = []
+for m in MEASURES:
+    for g in ID:
+        e = {y: eid[(eid.measure == m) & (eid.group == g) & (eid.year == y)].iloc[0]["_est"] for y in (2021, 2023, 2025)
+             if len(eid[(eid.measure == m) & (eid.group == g) & (eid.year == y)])}
+        row = {"measure": LABEL[m], "group": g, "2023": round(100 * e[2023].est, 1), "2025": round(100 * e[2025].est, 1)}
+        for y in (2023, 2021):
+            if y in e:
+                diff, se, df, p = difference(e[y], e[2025])
+                t = stats.t.ppf(0.975, df)
+                row[f"vs {y}"] = f"{100*diff:+.1f} ({100*(diff-t*se):+.1f}, {100*(diff+t*se):+.1f})" + ("" if p < 0.05 else " ns")
+        rows.append(row)
+t3 = pd.DataFrame(rows)
+t3.to_csv("../figures/t3_identity_changes.csv", index=False)
+t3
+```
+
+### Did the mix change?
+
+If fewer students identify as LGBQ+ in 2025, the overall rate could fall with no change within either group. The weighted LGBQ+ share by year, and the 2025 overall rate recomputed with 2023's shares:
+
+```python
+from yrbs.design import proportion
+d["_lgbq"] = (d.identity == 2).astype("boolean").where(d.identity.notna())
+share = {y: proportion(d[d.year == y], "_lgbq") for y in (2021, 2023, 2025)}
+for y, e in share.items():
+    lo, hi = e.ci()
+    print(f"{y}: LGBQ+ {100*e.est:.1f}% ({100*lo:.1f}-{100*hi:.1f}); identity missing {100*d[d.year == y].identity.isna().mean():.1f}% (unweighted)")
+diff, se, df, p = difference(share[2023], share[2025])
+print(f"change 2023-25: {100*diff:+.1f} points, p = {p:.3f}")
+
+def pct(m, g, y):
+    return eid[(eid.measure == m) & (eid.group == g) & (eid.year == y)].iloc[0].pct
+
+mix = []
+for m in MEASURES:
+    s23, s25 = share[2023].est, share[2025].est
+    actual = (1 - s25) * pct(m, "heterosexual", 2025) + s25 * pct(m, "LGBQ+", 2025)
+    fixed = (1 - s23) * pct(m, "heterosexual", 2025) + s23 * pct(m, "LGBQ+", 2025)
+    base = (1 - s23) * pct(m, "heterosexual", 2023) + s23 * pct(m, "LGBQ+", 2023)
+    mix.append({"measure": LABEL[m], "drop 2023-25": round(base - actual, 1),
+                "from the shift in mix": round(fixed - actual, 1), "within groups": round(base - fixed, 1)})
+pd.DataFrame(mix)
+```
+
+These use students who answered the identity question; the rows can differ a little from the overall figures in T1.
+
+### Figure 4: sadness and considering suicide by sexual identity
+
+```python
+fig, axes = plt.subplots(1, 2, figsize=(8, 3.6), sharey=True)
+IDC = {"heterosexual": "#2471a3", "LGBQ+": "#8e44ad"}
+for ax, m in zip(axes, ["sad", "considered"]):
+    for g in ID:
+        s = eid[(eid.measure == m) & (eid.group == g)]
+        ax.errorbar(s.year, s.pct, yerr=[s.pct - s.lo, s.hi - s.pct], fmt="o-", color=IDC[g], capsize=3, ms=4, label=g)
+    ax.set_title(LABEL[m], fontsize=10, loc="left")
+    ax.set_xticks([2021, 2023, 2025]); ax.set_ylim(0, 80); ax.grid(axis="y", alpha=0.3)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+axes[0].set_ylabel("Percent of high school students")
+axes[0].legend(frameon=False, fontsize=8)
+fig.text(0.99, 0.01, "LGBQ+: gay, lesbian, bisexual, questioning or another identity. CDC national YRBS via pdt-yrbss; 95% CIs",
+         ha="right", fontsize=7, color="0.4")
+fig.tight_layout(rect=(0, 0.03, 1, 1))
+fig.savefig("../figures/f4_identity.png", dpi=150)
+```
+
+### Transgender identity: not used
+
+The 2025 file has answers to the transgender question (`q65` in `load`, Q63 in 2025) for 3,370 of 10,710 students, and none for 2023 (pdt-yrbss's caution). Who answered is set by cluster, not by student: in 41 of 2025's 55 PSUs no one answered, and answering doesn't differ much by grade or sex. That looks like the question was left off in many schools' questionnaires, which CDC's guide doesn't explain. So the 2025 answers can't be treated as a national sample, and this analysis leaves transgender identity out.
+
+```python
+t = d[d.year == 2025].copy()
+t["answered"] = t.q65.notna()
+by_psu = t.groupby(["design_strata", "design_psu"]).answered.mean()
+print(f"answered: {t.answered.sum()} of {len(t)}; PSUs: {len(by_psu)}, none answered in {(by_psu == 0).sum()}, all in {(by_psu == 1).sum()}")
+print(t.groupby("grade").answered.mean().round(3).to_dict(), t.groupby("sex").answered.mean().round(3).to_dict())
 ```
 
 ## Exploratory: by grade
