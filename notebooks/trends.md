@@ -60,8 +60,9 @@ def series(ax, m, groups=("female", "all", "male")):
 
 fig, ax = plt.subplots(figsize=(7, 4.2))
 series(ax, "sad")
-for y in (2011, 2019):
+for y in (2011, 2015, 2019):
     ax.axvline(y, color="0.6", lw=0.8, ls=":")
+    ax.text(y + 0.3, 58.5, str(y), fontsize=7, color="0.4", va="top")
 ax.set_ylabel("Percent of high school students")
 ax.set_ylim(0, 60)
 ax.set_title("Felt so sad or hopeless almost every day for two weeks\nthat they stopped usual activities (past 12 months)", fontsize=10, loc="left")
@@ -77,7 +78,7 @@ fig.savefig("../figures/f1_sadness.png", dpi=150)
 fig, axes = plt.subplots(2, 2, figsize=(9, 6.5), sharex=False)
 for ax, m in zip(axes.flat, ["considered", "plan", "attempt", "poor_mh"]):
     series(ax, m)
-    ax.set_title(LABEL[m], fontsize=10, loc="left")
+    ax.set_title({"poor_mh": "Mental health not good most of the time\nor always, past 30 days (asked since 2021)"}.get(m, LABEL[m] + ", past 12 months"), fontsize=9, loc="left")
     ax.set_ylim(0, None)
 axes[0, 0].legend(frameon=False, fontsize=8)
 axes[1, 1].set_xticks([2021, 2023, 2025])
@@ -233,7 +234,7 @@ These use students who answered the identity question; the rows can differ a lit
 
 ```python
 fig, axes = plt.subplots(1, 2, figsize=(8, 3.6), sharey=True)
-IDC = {"heterosexual": "#2471a3", "LGBQ+": "#8e44ad"}
+IDC = {"heterosexual": "#7f7f7f", "LGBQ+": "#8e44ad"}
 for ax, m in zip(axes, ["sad", "considered"]):
     for g in ID:
         s = eid[(eid.measure == m) & (eid.group == g)]
@@ -242,7 +243,7 @@ for ax, m in zip(axes, ["sad", "considered"]):
     ax.set_xticks([2021, 2023, 2025]); ax.set_ylim(0, 80); ax.grid(axis="y", alpha=0.3)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
-axes[0].set_ylabel("Percent of high school students")
+axes[0].set_ylabel("Percent of students in each group")
 axes[0].legend(frameon=False, fontsize=8)
 fig.text(0.99, 0.01, "LGBQ+: gay, lesbian, bisexual, questioning or another identity. Source: CDC Youth Risk Behavior Survey. Bars: 95% intervals",
          ha="right", fontsize=7, color="0.4")

@@ -8,7 +8,7 @@ A general reader who has heard that teenagers are in a mental health crisis, and
 
 ## The problem the post solves for them
 
-Two headlines pull against each other: "teen mental health crisis" and "encouraging progress". The honest answer: the improvement is real and broad, it's biggest for girls and for LGBQ+ students, and it takes teenagers back to about where they were in 2019, not 2011. Part of it comes from a change in who answered, and there are reasons to hold it a little loosely.
+Two headlines pull against each other: "teen mental health crisis" and "encouraging progress". The honest answer: the improvement is real and broad, it's biggest for girls and for LGBQ+ students, and it takes the suicide measures back to about 2011 and sadness to between its 2015 and 2019 levels (corrected after review). Part of it comes from a change in who answered, and there are reasons to hold it a little loosely.
 
 ## Order
 
