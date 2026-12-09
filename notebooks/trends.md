@@ -27,7 +27,7 @@ RELEASES = "current"     # sadc-2025: 1991-2025
 commit = subprocess.run(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 dirty = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "data", "metadata"], capture_output=True, text=True).stdout.strip()
 assert not dirty, "pdt-yrbss has uncommitted data or metadata"
-d, result = load_measures(releases=RELEASES, extra=["sexid2", "transgender"])
+d, result = load_measures(releases=RELEASES, extra=["sexid2", "transgender", "current_mental_health"])
 assert d.year.max() == 2025, "needs sadc-2025"
 print("pdt-yrbss", commit, "(uncommitted changes)" if dirty else "", "| releases:", sorted(d.release.unique()),
       "| years:", d.year.min(), "-", d.year.max())
