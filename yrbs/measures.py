@@ -6,7 +6,8 @@ import pandas as pd
 
 from .design import proportion
 
-REPO = "/home/downey/pdt-yrbss"
+REPO = "AllenDowney/pdt-yrbss"
+VERSION = "data-2026-12-08.1"      # pdt-yrbss's data release; keep it pinned to reproduce
 
 
 def _qn(col):           # CDC's recode: 1 = the response of interest, 2 = otherwise
@@ -42,7 +43,7 @@ def load_measures(extra=(), **kwargs):
     """Load the measures' variables with the design, and add one boolean column per measure."""
     from pdt import load
     names = ["sex", "grade", *extra] + sorted({v for vs, _, _ in MEASURES.values() for v in vs})
-    result = load(REPO, names, table="national", design=True, **kwargs)
+    result = load(REPO, names, table="national", design=True, version=VERSION, **kwargs)
     d = result.data
     for m, (_, rule, _) in MEASURES.items():
         d[m] = rule(d).astype("boolean")

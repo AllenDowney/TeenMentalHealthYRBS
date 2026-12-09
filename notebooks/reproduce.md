@@ -15,18 +15,15 @@ jupyter:
 Before any analysis: do the measures loaded from pdt-yrbss, with this repo's design-based intervals, give CDC's published prevalence, intervals and unweighted Ns? The reference is CDC's Youth Health in Focus 2025 technical notes, Table 56 (2015–2025; see `reference/README.md`). It uses the current release, sadc-2025 (1991–2025), and checks gate G2: every 1991–2023 estimate from sadc-2025 equals sadc-2023's.
 
 ```python
-import sys, subprocess
+import sys
 sys.path.insert(0, "..")
 import numpy as np
 import pandas as pd
-from yrbs.measures import MEASURES, REPO, load_measures, by_year
+from yrbs.measures import MEASURES, REPO, VERSION, load_measures, by_year
 
-commit = subprocess.run(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-dirty = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "data", "metadata"], capture_output=True, text=True).stdout.strip()
-assert not dirty, "pdt-yrbss has uncommitted data or metadata"
 d, result = load_measures(extra=["sexid2"])
 assert d.year.max() == 2025, "needs sadc-2025"
-print("pdt-yrbss", commit, "| releases:", sorted(d.release.unique()), "| years:", d.year.min(), "-", d.year.max(), "| rows:", len(d))
+print(REPO, VERSION, "| releases:", sorted(d.release.unique()), "| years:", d.year.min(), "-", d.year.max(), "| rows:", len(d))
 ```
 
 The report, with its cautions, as `load` gives it:

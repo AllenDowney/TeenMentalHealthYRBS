@@ -15,21 +15,18 @@ jupyter:
 The analysis in [`planning/plan.md`](../planning/plan.md): five measures of mental health and suicide risk among US high school students, from CDC's national YRBS, read through pdt-yrbss. The measures and their checks against CDC's published figures are in `reproduce.md`. Intervals are 95%, design-based (Taylor linearization, each year's design on its own; `yrbs/design.py`).
 
 ```python
-import sys, subprocess
+import sys
 sys.path.insert(0, "..")
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from yrbs.measures import MEASURES, REPO, load_measures, by_year
+from yrbs.measures import MEASURES, REPO, VERSION, load_measures, by_year
 from yrbs.design import difference
 
 RELEASES = "current"     # sadc-2025: 1991-2025
-commit = subprocess.run(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-dirty = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "data", "metadata"], capture_output=True, text=True).stdout.strip()
-assert not dirty, "pdt-yrbss has uncommitted data or metadata"
 d, result = load_measures(releases=RELEASES, extra=["sexid2", "transgender", "current_mental_health"])
 assert d.year.max() == 2025, "needs sadc-2025"
-print("pdt-yrbss", commit, "(uncommitted changes)" if dirty else "", "| releases:", sorted(d.release.unique()),
+print(REPO, VERSION, "| releases:", sorted(d.release.unique()),
       "| years:", d.year.min(), "-", d.year.max())
 LABEL = {m: lab for m, (_, _, lab) in MEASURES.items()}
 ```
