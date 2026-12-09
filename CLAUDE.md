@@ -6,7 +6,7 @@ An analysis: Did US high school students' mental health turn around between 2023
 
 - No microdata in this repo. `data/` is gitignored; it holds caches and derived extracts only.
 - Read the survey only through `pdt.load`, as the dataset repo's `USING.md` says. Learn the interface from `USING.md`, `agent/index.md` and `agent/SKILL.md` in the dataset repo, not from the toolkit's source or its planning notes: this project tests whether those are enough.
-- Until a data release includes the new release, load from the local clone (`~/pdt-yrbss`). Pin the toolkit to its tag.
+- Load from pdt-yrbss's data release, pinned with `version=` in `yrbs/measures.py`, and install the toolkit from its GitHub tag. Moving to a newer data release or toolkit is a deliberate step: rerun, compare the estimates, then commit.
 - Never read the publisher's files directly, and don't modify the dataset repo from here.
 
 ## When the data is wrong or missing
