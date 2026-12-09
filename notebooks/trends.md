@@ -27,7 +27,7 @@ RELEASES = "current"     # sadc-2025: 1991-2025
 commit = subprocess.run(["git", "-C", REPO, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 dirty = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "data", "metadata"], capture_output=True, text=True).stdout.strip()
 assert not dirty, "pdt-yrbss has uncommitted data or metadata"
-d, result = load_measures(releases=RELEASES, extra=["sexid2", "q65"])
+d, result = load_measures(releases=RELEASES, extra=["sexid2", "transgender"])
 assert d.year.max() == 2025, "needs sadc-2025"
 print("pdt-yrbss", commit, "(uncommitted changes)" if dirty else "", "| releases:", sorted(d.release.unique()),
       "| years:", d.year.min(), "-", d.year.max())
@@ -126,11 +126,11 @@ t1
 All five answers, not only "most of the time or always", to see whether the distribution shifted as a whole.
 
 ```python
-q = d[d.q84.notna() & d.year.isin([2021, 2023, 2025])].copy()
+q = d[d.current_mental_health.notna() & d.year.isin([2021, 2023, 2025])].copy()
 labels = ["Never", "Rarely", "Sometimes", "Most of the time", "Always"]
 shares = []
 for (y, s), g in q.groupby(["year", "sex"]):
-    w = g.groupby("q84").design_weight.sum()
+    w = g.groupby("current_mental_health").design_weight.sum()
     shares.append((w / w.sum() * 100).rename((y, {1: "Girls", 2: "Boys"}[s])))
 sh = pd.DataFrame(shares).fillna(0)
 sh.columns = labels
@@ -253,11 +253,11 @@ fig.savefig("../figures/f4_identity.png", dpi=150)
 
 ### Transgender identity: not used
 
-The 2025 file has answers to the transgender question (`q65` in `load`, Q63 in 2025) for 3,370 of 10,710 students, and none for 2023 (pdt-yrbss's caution). Who answered is set by cluster, not by student: in 41 of 2025's 55 PSUs no one answered, and answering doesn't differ much by grade or sex. That looks like the question was left off in many schools' questionnaires, which CDC's guide doesn't explain. So the 2025 answers can't be treated as a national sample, and this analysis leaves transgender identity out.
+The 2025 file has answers to the transgender question (`transgender` in `load`; Q65 in 2023, Q63 in 2025) for 3,370 of 10,710 students, and none for 2023 (pdt-yrbss's caution). Who answered is set by cluster, not by student: in 41 of 2025's 55 PSUs no one answered, and answering doesn't differ much by grade or sex. That looks like the question was left off in many schools' questionnaires, which CDC's guide doesn't explain. So the 2025 answers can't be treated as a national sample, and this analysis leaves transgender identity out.
 
 ```python
 t = d[d.year == 2025].copy()
-t["answered"] = t.q65.notna()
+t["answered"] = t.transgender.notna()
 by_psu = t.groupby(["design_strata", "design_psu"]).answered.mean()
 print(f"answered: {t.answered.sum()} of {len(t)}; PSUs: {len(by_psu)}, none answered in {(by_psu == 0).sum()}, all in {(by_psu == 1).sum()}")
 print(t.groupby("grade").answered.mean().round(3).to_dict(), t.groupby("sex").answered.mean().round(3).to_dict())
