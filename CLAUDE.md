@@ -11,7 +11,7 @@ An analysis: Did US high school students' mental health turn around between 2023
 
 ## When the data is wrong or missing
 
-File an issue on the dataset repo's GitHub (`gh issue create -R AllenDowney/<site>`), one per problem or feature request: what you asked for, what came back, what you expected, and the evidence from the publisher's documentation. Name this project and its question in the issue; this repo isn't on GitHub yet, so don't link to it. Log each issue in `planning/issues.md` with its number and status, and keep a commented workaround in the code until it's fixed. Main (the PublicDataToolkit coordinator) triages the issues into site fixes and toolkit fixes.
+File an issue on the dataset repo's GitHub (`gh issue create -R AllenDowney/<site>`), one per problem or feature request: what you asked for, what came back, what you expected, and the evidence from the publisher's documentation. Name this project and its question in the issue, and link to the [repository](https://github.com/AllenDowney/TeenMentalHealthYRBS). Log each issue in `planning/issues.md` with its number and status, and keep a commented workaround in the code until it's fixed. Main (the PublicDataToolkit coordinator) triages the issues into site fixes and toolkit fixes.
 
 ## Decisions
 

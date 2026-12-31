@@ -69,14 +69,10 @@ LGBQ+ students report persistent sadness about twice as often as their classmate
 
 ## Methods
 
-
-The data come from [pdt-yrbss](https://allendowney.github.io/pdt-yrbss/), a documented version of the Youth Risk Behavior Survey that I built with [PublicDataToolkit](https://allendowney.github.io/PublicDataToolkit/).
-
 I used the survey's weights to estimate percentages and intervals, based on the way students were sampled, in groups of schools.
+Percentages and differences are rounded separately, so they don't always match exactly. 
 
 The error bars and shaded bands in the figures are 95% intervals, which quantify uncertainty due to random sampling, but not other sources of error. In particular, the participation rate fell from about 58% to 31% between 2021 and 2025. 
 
-Percentages and differences are rounded separately, so they don't always match exactly. 
-
-The details of the analysis are in this [Jupyter notebook](TODO).
-
+The details of the analysis are in this [Jupyter notebook](https://github.com/AllenDowney/TeenMentalHealthYRBS/blob/main/notebooks/trends.ipynb).
+The data come from [pdt-yrbss](https://allendowney.github.io/pdt-yrbss/), a documented version of the Youth Risk Behavior Survey that I built with [PublicDataToolkit](https://allendowney.github.io/PublicDataToolkit/).
