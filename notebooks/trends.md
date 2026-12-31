@@ -57,9 +57,6 @@ def series(ax, m, groups=("female", "all", "male")):
 
 fig, ax = plt.subplots(figsize=(7, 4.2))
 series(ax, "sad")
-for y in (2011, 2015, 2019):
-    ax.axvline(y, color="0.6", lw=0.8, ls=":")
-    ax.text(y + 0.3, 58.5, str(y), fontsize=7, color="0.4", va="top")
 ax.set_ylabel("Percent of high school students")
 ax.set_ylim(0, 60)
 ax.set_title("Felt so sad or hopeless almost every day for two weeks\nthat they stopped usual activities (past 12 months)", fontsize=10, loc="left")
@@ -69,20 +66,20 @@ fig.tight_layout()
 fig.savefig("../figures/f1_sadness.png", dpi=150)
 ```
 
-## Figure 2: suicide risk and poor mental health
+## Figure 2: suicide risk
 
 ```python
-fig, axes = plt.subplots(2, 2, figsize=(9, 6.5), sharex=False)
-for ax, m in zip(axes.flat, ["considered", "plan", "attempt", "poor_mh"]):
+fig, axes = plt.subplots(1, 3, figsize=(10, 3.7))
+for ax, m in zip(axes, ["considered", "plan", "attempt"]):
     series(ax, m)
-    ax.set_title({"poor_mh": "Mental health not good most of the time\nor always, past 30 days (asked since 2021)"}.get(m, LABEL[m] + ", past 12 months"), fontsize=9, loc="left")
+    ax.set_title(LABEL[m] + ",\npast 12 months", fontsize=9, loc="left")
     ax.set_ylim(0, None)
-axes[0, 0].legend(frameon=False, fontsize=8)
-axes[1, 1].set_xticks([2021, 2023, 2025])
-fig.text(0.99, 0.005, "Each panel starts in the first year the question was asked. Source: CDC Youth Risk Behavior Survey. Bands: 95% intervals",
+axes[0].set_ylabel("Percent of high school students")
+axes[0].legend(frameon=False, fontsize=8)
+fig.text(0.99, 0.01, "Vertical scales differ. Source: CDC Youth Risk Behavior Survey. Bands: 95% intervals",
          ha="right", fontsize=7, color="0.4")
-fig.tight_layout()
-fig.savefig("../figures/f2_suicide_poor_mh.png", dpi=150)
+fig.tight_layout(rect=(0, 0.03, 1, 1))
+fig.savefig("../figures/f2_suicide.png", dpi=150)
 ```
 
 ## Table 1: changes, in percentage points
