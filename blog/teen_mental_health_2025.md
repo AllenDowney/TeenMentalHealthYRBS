@@ -1,7 +1,5 @@
 # Teen mental health got better
 
-*Draft 3, 2026-12-30. Figures are in [`../figures/`](../figures/).*
-
 For most of the last decade, the news about teenagers' mental health has been bad. So it was a welcome change when the CDC announced "[encouraging progress in youth health](https://www.cdc.gov/media/releases/2026/cdc-data-show-encouraging-progress-in-youth-health.html)" in its 2025 survey results.
 
 I have replicated their results.
@@ -69,10 +67,10 @@ LGBQ+ students report persistent sadness about twice as often as their classmate
 
 ## Methods
 
-I used the survey's weights to estimate percentages and intervals, based on the way students were sampled, in groups of schools.
+I used the survey's weights to estimate percentages, and computed intervals based on the way students were sampled, in groups of schools.
 Percentages and differences are rounded separately, so they don't always match exactly. 
 
-The error bars and shaded bands in the figures are 95% intervals, which quantify uncertainty due to random sampling, but not other sources of error. In particular, the participation rate fell from about 58% to 31% between 2021 and 2025. 
+The error bars and shaded bands in the figures are 95% intervals, which quantify uncertainty due to random sampling, but not other sources of error. In particular, the participation rate fell from about 58% to 31% between 2021 and 2025, which could bias the results if the students who took part differ from those who didn't. 
 
 The details of the analysis are in this [Jupyter notebook](https://github.com/AllenDowney/TeenMentalHealthYRBS/blob/main/notebooks/trends.ipynb).
 The data come from [pdt-yrbss](https://allendowney.github.io/pdt-yrbss/), a documented version of the Youth Risk Behavior Survey that I built with [PublicDataToolkit](https://allendowney.github.io/PublicDataToolkit/).
