@@ -48,7 +48,7 @@ Again, the drops were larger for girls. For example, the share who seriously con
 
 Although girls are more likely to report suicidal thoughts and attempts, boys are more likely to die by suicide. In 2025, the suicide rate among people ages 14 to 18 was about 12 per 100,000 for boys and 5 per 100,000 for girls, according to [CDC data](https://wonder.cdc.gov/). Unlike the survey responses, these rates have not changed much since 2021.
 
-## Gay, lesbian, bisexual and questioning students
+## LGBQ+ students
 
 The survey asks students to describe their sexual identity. Following the CDC, I'll compare heterosexual students with students who are LGBQ+: gay, lesbian, bisexual, not sure (questioning), or describing themselves another way.
 
@@ -62,13 +62,29 @@ Between 2015 and 2019, persistent sadness increased among heterosexual students,
 
 From 2023 to 2025, the percentages declined in both groups:
 
-- Persistent sadness: 66% to 57% for LGBQ+ students; 31% to 28% for heterosexual students.
-- Seriously considered suicide: 41% to 30% for LGBQ+ students; 13% to 11% for heterosexual students.
+- Persistent sadness fell by 9 percentage points among LGBQ+ students and 4 among heterosexual students.
+- The share who seriously considered suicide fell by 11 percentage points among LGBQ+ students and 2 among heterosexual students.
 
-The percent reporting a suicide attempt (not shown) also declined: from 20% to 13% among LGBQ+ students and from 6% to 4% among heterosexual students.
+The percentage who reported a suicide attempt (not shown) also declined, by 6 percentage points among LGBQ+ students and 2 among heterosexual students.
 
 The gap between LGBQ+ students and others has narrowed since 2021, but is still wide.
 LGBQ+ students report persistent sadness about twice as often as their classmates, and suicidal thoughts almost three times as often.
+
+## Transgender students
+
+In 2023, the survey also asked whether respondents are transgender. Among those who said yes, 71% reported persistent sadness, compared to 38% of students who said no.
+
+Transgender students were also more likely to have seriously considered suicide, 54% compared to 18%, and to have attempted it, 26% compared to 8%. 
+
+We can't say whether these numbers improved in 2025, because we don't have the data.
+
+In February 2025, the CDC [told STAT](https://www.statnews.com/2025/02/25/cdc-will-no-longer-process-transgender-data/) that it would no longer process data on transgender identity, in order to comply with an executive order from President Trump, and that the survey was being modified.
+
+The question is still in the [2025 questionnaire](https://www.cdc.gov/yrbs/media/pdf/2025/2025-YRBS-national-HS-questionnaire508.pdf) the CDC published, and about a third of the students surveyed that year responded. But the responses come from only 14 of the 55 areas in the sample, so they don't represent the whole country.
+
+The CDC confirms that it [removed the question](https://www.cdc.gov/yrbs/faq/index.html) from the survey -- it seems likely they removed it after some areas had already administered the survey.
+
+If a group of people report a life-threatening health condition at much higher rates than other groups, that is a public health crisis that calls for an immediate response. Barring that, the *least* we could do is to collect the data we need to monitor the situation. Failing to do even that is an utter failure of government and a national disgrace.
 
 ## Methods
 

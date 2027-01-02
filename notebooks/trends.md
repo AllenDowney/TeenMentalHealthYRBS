@@ -164,7 +164,7 @@ pd.DataFrame(bound)
 
 ## By sexual identity, 2015–2025
 
-The national survey has asked about sexual identity since 2015. In 2021 CDC added two answers, "I describe my sexual identity some other way" and "I do not know what this question is asking", and reworded "Not sure". So the groups in 2015–2019 aren't quite the same as in 2021–2025, and a change from 2019 to 2021 mixes a change in students with a change in the question. Groups follow CDC: heterosexual, and LGBQ+ (gay, lesbian, bisexual, questioning, or another identity; `sexid2` 2 or 3; "Not sure" in 2015–2019 counts as questioning). The reproduce notebook checks this grouping against CDC's 2021 and 2023 figures. Transgender identity isn't used: see below.
+The national survey has asked about sexual identity since 2015. In 2021 CDC added two answers, "I describe my sexual identity some other way" and "I do not know what this question is asking", and reworded "Not sure". So the groups in 2015–2019 aren't quite the same as in 2021–2025, and a change from 2019 to 2021 mixes a change in students with a change in the question. Groups follow CDC: heterosexual, and LGBQ+ (gay, lesbian, bisexual, questioning, or another identity; `sexid2` 2 or 3; "Not sure" in 2015–2019 counts as questioning). The reproduce notebook checks this grouping against CDC's 2021 and 2023 figures. Transgender identity is in its own section below, for 2023 only.
 
 ```python
 ID = ("heterosexual", "LGBQ+")
@@ -246,9 +246,26 @@ fig.tight_layout(rect=(0, 0.03, 1, 1))
 fig.savefig("../figures/f4_identity.png", dpi=150)
 ```
 
-### Transgender identity: not used
+### Transgender identity, 2023
 
-CDC's 2025 combined file has answers to the transgender question (`transgender` in `load`; Q63 in 2025) for 3,370 of 10,710 students. The 2025 single-year file leaves the question out, so `load` reads this table from the combined file. Who answered is set by cluster, not by student: in 41 of 2025's 55 PSUs no one answered, and answering doesn't differ much by grade or sex. That looks like the question was left off in many schools' questionnaires, which CDC's guide doesn't explain. So the 2025 answers can't be treated as a national sample, and this analysis leaves transgender identity out.
+The national survey first asked whether students are transgender in 2023 (Q65). These are the estimates for students who answered yes and no; the other answers are "not sure" and "don't know what this question is asking".
+
+```python
+d23, _ = load_measures(extra=["transgender"], waves=[2023])
+print(f"answered: {d23.transgender.notna().sum()} of {len(d23)}")
+rows = []
+for m in MEASURES:
+    for code, group in ((2, "transgender"), (1, "not transgender")):
+        e = proportion(d23, m, domain=d23.transgender == code)
+        lo, hi = e.ci()
+        rows.append({"measure": LABEL[m], "group": group, "pct": round(100 * e.est, 1),
+                     "lo": round(100 * lo, 1), "hi": round(100 * hi, 1), "n": e.n})
+pd.DataFrame(rows)
+```
+
+### Transgender identity in 2025: not used
+
+CDC's 2025 combined file has answers to the transgender question (`transgender` in `load`; Q63 in 2025) for 3,370 of 10,710 students. The 2025 single-year file leaves the question out, so `load` reads this table from the combined file. Who answered is set by cluster, not by student: in 41 of 2025's 55 PSUs no one answered, and answering doesn't differ much by grade or sex. That looks like the question was left off in many schools' questionnaires. CDC's [FAQ](https://www.cdc.gov/yrbs/faq/index.html) says it "was removed in the 2025 cycle", without saying when or why. In February 2025, CDC told [STAT](https://www.statnews.com/2025/02/25/cdc-will-no-longer-process-transgender-data/) that it would no longer process transgender identity data, to comply with an executive order, and that the survey was being modified. The [2025 questionnaire](https://www.cdc.gov/yrbs/media/pdf/2025/2025-YRBS-national-HS-questionnaire508.pdf) CDC published still has the question. Removal partway through data collection would fit this pattern, but we haven't found a source that says so. So the 2025 answers can't be treated as a national sample, and this analysis doesn't compare 2025 with 2023.
 
 ```python
 from pdt import load
