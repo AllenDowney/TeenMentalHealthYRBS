@@ -82,9 +82,9 @@ In February 2025, the CDC [told STAT](https://www.statnews.com/2025/02/25/cdc-wi
 
 The question is still in the [2025 questionnaire](https://www.cdc.gov/yrbs/media/pdf/2025/2025-YRBS-national-HS-questionnaire508.pdf) the CDC published, and about a third of the students surveyed that year responded. But the responses come from only 14 of the 55 areas in the sample, so they don't represent the whole country.
 
-The CDC confirms that it [removed the question](https://www.cdc.gov/yrbs/faq/index.html) from the survey -- it seems likely they removed it after some areas had already administered the survey.
+The CDC confirms that it [removed the question](https://www.cdc.gov/yrbs/faq/index.html) from the survey -- it seems likely they removed it after the survey had been administered in some areas.
 
-If a group of people report a life-threatening health condition at much higher rates than other groups, that is a public health crisis that calls for an immediate response. Barring that, the *least* we could do is to collect the data we need to monitor the situation. Failing to do even that is an utter failure of government and a national disgrace.
+More than half of transgender students reported seriously considering suicide, and more than a quarter reported attempting it. They deserve help. At the very least, they deserve to be counted.
 
 ## Methods
 
