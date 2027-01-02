@@ -7,7 +7,7 @@ import pandas as pd
 from .design import proportion
 
 REPO = "AllenDowney/pdt-yrbss"
-VERSION = "data-2026-12-08.1"      # pdt-yrbss's data release; keep it pinned to reproduce
+VERSION = "data-2027-01-01.1"      # pdt-yrbss's data release; keep it pinned to reproduce
 
 
 def _qn(col):           # CDC's recode: 1 = the response of interest, 2 = otherwise
@@ -30,7 +30,8 @@ MEASURES = {
 }
 
 
-# Breakdowns: column -> {code: label}. sexid2 is CDC's computed sexual identity (2021 on).
+# Breakdowns: column -> {code: label}. sexid2 is sexual identity in three groups (2015 on). pdt-yrbss
+# derives it from each year's question, and codes "Not sure" in 2015-2019 as questioning (3).
 GROUPS = {
     "sex": {1: "female", 2: "male"},
     "sexid2": {1: "heterosexual", 2: "gay, lesbian or bisexual", 3: "other or questioning"},

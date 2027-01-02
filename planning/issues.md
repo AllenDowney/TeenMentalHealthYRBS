@@ -14,6 +14,7 @@ All entries were found against pdt-yrbss 6a32163 (sadc-2023), with toolkit v0.5.
 | [#6](https://github.com/AllenDowney/pdt-yrbss/issues/6) | 2026-12-08 | `agent/index.md` lists ten `sadc-2021` group shards with 0 variables each | none needed | open |
 | [#7](https://github.com/AllenDowney/pdt-yrbss/issues/7) | 2026-12-08 | No group or subject gathers the mental-health items: sadness and suicide are under "Unintentional Injuries and Violence", poor mental health under "Other Topics" | read the release shard | open |
 | [#8](https://github.com/AllenDowney/pdt-yrbss/issues/8) | 2026-12-08 | The design caution doesn't say PSU codes repeat across strata within a year: 4 codes in 1991 and 7 in 2023 appear in more than one stratum. Code that keys clusters by `design_psu` alone merges clusters and understates the variance. Found by checking a reviewer's point | cluster = (year, stratum, PSU) in `yrbs/design.py` | open |
+| [#9](https://github.com/AllenDowney/pdt-yrbss/issues/9) | 2027-01-01 | Sexual identity for 2015, 2017 and 2019: the national survey asked it, but CDC's combined file has it only from 2021. The single-year national files have it | none needed | fixed in `data-2027-01-01`, built on CDC's single-year files; used here since 2027-01-01, so the comparison by identity starts in 2015 |
 
 Not filed on pdt-yrbss, for main to triage as a toolkit issue:
 

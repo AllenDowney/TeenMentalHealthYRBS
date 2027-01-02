@@ -23,10 +23,9 @@ import matplotlib.pyplot as plt
 from yrbs.measures import MEASURES, REPO, VERSION, load_measures, by_year
 from yrbs.design import difference
 
-RELEASES = "current"     # sadc-2025: 1991-2025
-d, result = load_measures(releases=RELEASES, extra=["sexid2", "transgender", "current_mental_health"])
-assert d.year.max() == 2025, "needs sadc-2025"
-print(REPO, VERSION, "| releases:", sorted(d.release.unique()),
+d, result = load_measures(extra=["sexid2", "current_mental_health"])
+assert d.year.nunique() == 18 and d.year.max() == 2025, "needs all 18 surveys, 1991-2025"
+print(REPO, VERSION, "| releases:", d.release.nunique(),
       "| years:", d.year.min(), "-", d.year.max())
 LABEL = {m: lab for m, (_, _, lab) in MEASURES.items()}
 ```
@@ -163,13 +162,13 @@ for m in MEASURES:
 pd.DataFrame(bound)
 ```
 
-## By sexual identity, 2021–2025
+## By sexual identity, 2015–2025
 
-The combined file has sexual identity from 2021 only. Groups follow CDC: heterosexual, and LGBQ+ (gay, lesbian, bisexual, questioning, or another identity; `sexid2` 2 or 3). The reproduce notebook checks this grouping against CDC's 2021 and 2023 figures. Transgender identity isn't used: see below.
+The national survey has asked about sexual identity since 2015. In 2021 CDC added two answers, "I describe my sexual identity some other way" and "I do not know what this question is asking", and reworded "Not sure". So the groups in 2015–2019 aren't quite the same as in 2021–2025, and a change from 2019 to 2021 mixes a change in students with a change in the question. Groups follow CDC: heterosexual, and LGBQ+ (gay, lesbian, bisexual, questioning, or another identity; `sexid2` 2 or 3; "Not sure" in 2015–2019 counts as questioning). The reproduce notebook checks this grouping against CDC's 2021 and 2023 figures. Transgender identity isn't used: see below.
 
 ```python
 ID = ("heterosexual", "LGBQ+")
-eid = pd.concat([by_year(d[d.year >= 2021], m, "identity") for m in MEASURES], ignore_index=True)
+eid = pd.concat([by_year(d[d.year >= 2015], m, "identity") for m in MEASURES], ignore_index=True)
 eid.pivot_table(index=["measure", "group"], columns="year", values="pct").round(1)
 ```
 
@@ -201,7 +200,7 @@ If fewer students identify as LGBQ+ in 2025, the overall rate could fall with no
 ```python
 from yrbs.design import proportion
 d["_lgbq"] = (d.identity == 2).astype("boolean").where(d.identity.notna())
-share = {y: proportion(d[d.year == y], "_lgbq") for y in (2021, 2023, 2025)}
+share = {y: proportion(d[d.year == y], "_lgbq") for y in (2015, 2017, 2019, 2021, 2023, 2025)}
 for y, e in share.items():
     lo, hi = e.ci()
     print(f"{y}: LGBQ+ {100*e.est:.1f}% ({100*lo:.1f}-{100*hi:.1f}); identity missing {100*d[d.year == y].identity.isna().mean():.1f}% (unweighted)")
@@ -232,9 +231,11 @@ IDC = {"heterosexual": "#7f7f7f", "LGBQ+": "#8e44ad"}
 for ax, m in zip(axes, ["sad", "considered"]):
     for g in ID:
         s = eid[(eid.measure == m) & (eid.group == g)]
-        ax.errorbar(s.year, s.pct, yerr=[s.pct - s.lo, s.hi - s.pct], fmt="o-", color=IDC[g], capsize=3, ms=4, label=g)
+        # No line from 2019 to 2021, when the answer options changed
+        for part, label in ((s[s.year <= 2019], g), (s[s.year >= 2021], None)):
+            ax.errorbar(part.year, part.pct, yerr=[part.pct - part.lo, part.hi - part.pct], fmt="o-", color=IDC[g], capsize=3, ms=4, label=label)
     ax.set_title(LABEL[m], fontsize=10, loc="left")
-    ax.set_xticks([2021, 2023, 2025]); ax.set_ylim(0, 80); ax.grid(axis="y", alpha=0.3)
+    ax.set_xticks([2015, 2017, 2019, 2021, 2023, 2025]); ax.set_ylim(0, 80); ax.grid(axis="y", alpha=0.3)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
 axes[0].set_ylabel("Percent of students in each group")
@@ -247,10 +248,12 @@ fig.savefig("../figures/f4_identity.png", dpi=150)
 
 ### Transgender identity: not used
 
-The 2025 file has answers to the transgender question (`transgender` in `load`; Q65 in 2023, Q63 in 2025) for 3,370 of 10,710 students, and none for 2023 (pdt-yrbss's caution). Who answered is set by cluster, not by student: in 41 of 2025's 55 PSUs no one answered, and answering doesn't differ much by grade or sex. That looks like the question was left off in many schools' questionnaires, which CDC's guide doesn't explain. So the 2025 answers can't be treated as a national sample, and this analysis leaves transgender identity out.
+CDC's 2025 combined file has answers to the transgender question (`transgender` in `load`; Q63 in 2025) for 3,370 of 10,710 students. The 2025 single-year file leaves the question out, so `load` reads this table from the combined file. Who answered is set by cluster, not by student: in 41 of 2025's 55 PSUs no one answered, and answering doesn't differ much by grade or sex. That looks like the question was left off in many schools' questionnaires, which CDC's guide doesn't explain. So the 2025 answers can't be treated as a national sample, and this analysis leaves transgender identity out.
 
 ```python
-t = d[d.year == 2025].copy()
+from pdt import load
+t = load(REPO, ["transgender", "sex", "grade"], table="national", waves=[2025], design=True,
+         version=VERSION).data
 t["answered"] = t.transgender.notna()
 by_psu = t.groupby(["design_strata", "design_psu"]).answered.mean()
 print(f"answered: {t.answered.sum()} of {len(t)}; PSUs: {len(by_psu)}, none answered in {(by_psu == 0).sum()}, all in {(by_psu == 1).sum()}")

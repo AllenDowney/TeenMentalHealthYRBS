@@ -30,3 +30,12 @@ By sexual identity (2021 on; CDC's grouping, checked: 10 of 10 published 2021 an
 - Figure: `figures/f4_identity.png`; changes: `figures/t3_identity_changes.csv`.
 
 Issues: pdt-yrbss #1–#8, plus "load during a rebuild" for main (`planning/issues.md`).
+
+### Task 3 — Move to the single-year data, and extend the comparison by sexual identity to 2015
+
+`DONE` (2027-01-01). Now on pdt-yrbss `data-2027-01-01.1` (CDC's single-year national files, one release per survey) with PublicDataToolkit v0.8.2; before, `data-2026-12-08.1` (the combined file) with v0.6.0.
+
+- Before and after: 303 estimates (by year, by sex, and by identity from 2021) agree to within 0.00003 points, with the same Ns. All 33 rows of CDC's Table 56 and all 10 published identity figures still match.
+- Sexual identity now covers 2015–2019. Sadness, 2015 to 2019: heterosexual 26.4 → 32.2; LGBQ+ 56.5 → 60.9 (p = 0.14). The LGBQ+ share was 11.2, 14.6 and 15.6%.
+- CDC added answer options in 2021, and the LGBQ+ share went from 15.6% to 24.5% that year. `figures/f4_identity.png` has no line from 2019 to 2021, and the post doesn't compare across the change.
+- The transgender check reads 2025 from the combined file (`sadc-2025` in the same data release), because CDC's single-year file leaves the question out. `data-2027-01-01` had no grade or sex beside those answers; reported to main and fixed in `data-2027-01-01.1`.

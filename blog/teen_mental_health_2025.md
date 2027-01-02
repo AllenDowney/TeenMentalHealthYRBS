@@ -3,7 +3,7 @@
 For most of the last decade, the news about teenagers' mental health has been bad. So it was a welcome change when the CDC announced "[encouraging progress in youth health](https://www.cdc.gov/media/releases/2026/cdc-data-show-encouraging-progress-in-youth-health.html)" in its 2025 survey results.
 
 I have replicated their results.
-Among high school students, the improvement is real; it shows up in nearly every measure of mental health and suicide risk. 
+Among high school students, the improvement shows up in every measure of mental health and suicide risk I looked at.
 Since the peak in 2021, the share of students who felt persistently sad or hopeless has fallen from 42% to 33%.
 Thoughts of suicide, plans, and attempts have fallen, too.
 The drops are biggest among girls and among students who are gay, lesbian, bisexual or questioning.
@@ -25,13 +25,14 @@ The following figure shows the percentage of students who said they felt this pe
 
 Persistent sadness was nearly flat until about 2011, climbed to a peak in 2021, and has fallen in both surveys since. It dropped 9 percentage points, from 42% to 33%, between 2021 and 2025, with most of the decline in the last two years.
 
-Girls report much more sadness than boys in every survey. During the rise, the gap grew, because rates climbed more among girls. Since the peak it has narrowed, because they have also fallen more: from 57% to 43% for girls, and from 29% to 24% for boys. The gap shrank from 28 points to about 20 between 2021 and 2025.
+Girls report much more sadness than boys in every survey. During the rise, the gap grew, because rates climbed more among girls. Since the peak, the gap has narrowed from 28 points to about 20.
 
-A second question, asked since 2021, is how often students' mental health was "not good" during the past 30 days. The share who answered "most of the time" or "always" barely changed between 2021 and 2023, then fell from 29% to 23% between 2023 and 2025. Again, the drop was larger for girls, from 39% to 31%, than for boys, from 19% to 16%.
+A second question, asked since 2021, is how often students' mental health was "not good" during the past 30 days. The share who answered "most of the time" or "always" barely changed between 2021 and 2023, then fell from 29% to 23% between 2023 and 2025.
+Again, the drop was larger for girls, 8 percentage points, than for boys, 3 percentage points.
 
 ## Suicide
 
-The improvement also shows up in three questions about suicide. Asked since 1991, they are about the past 12 months: whether students seriously considered suicide, whether they made a plan, and whether they made an attempt.
+The improvement also shows up in three questions about suicide. Asked since 1991, they are about the past 12 months: whether the respondent seriously considered suicide, whether they made a plan, and whether they made an attempt.
 
 The following figure shows the percentages of students who reported suicidal thoughts, plans, and attempts.
 
@@ -43,17 +44,21 @@ From 2023 to 2025, all three declined:
 - Made a plan for suicide: 16% to 12%.
 - Attempted suicide: 9% to 6%.
 
-Again, the drops were larger for girls. For example, the share who seriously considered suicide fell from 27% to 18% among girls, and from 14% to 11% among boys. One of the declines is small enough that it could be due to chance: making a plan among boys.
+Again, the drops were larger for girls. For example, the share who seriously considered suicide fell by 9 percentage points among girls and 3 percentage points among boys. One of the declines is small enough that it could be due to chance: making a plan among boys.
+
+Although girls are more likely to report suicidal thoughts and attempts, boys are more likely to die by suicide. In 2025, the suicide rate among people ages 14 to 18 was about 12 per 100,000 for boys and 5 per 100,000 for girls, according to [CDC data](https://wonder.cdc.gov/). Unlike the survey responses, these rates have not changed much since 2021.
 
 ## Gay, lesbian, bisexual and questioning students
 
-The survey asks students to describe their sexual identity. Following the CDC, I'll compare heterosexual students with everyone else: gay, lesbian, bisexual, not sure (questioning), or describing themselves another way -- that is, LGBQ+.
+The survey asks students to describe their sexual identity. Following the CDC, I'll compare heterosexual students with students who are LGBQ+: gay, lesbian, bisexual, not sure (questioning), or describing themselves another way.
 
-The survey has asked this question nationally since 2015, but the [CDC's combined data file](https://www.cdc.gov/yrbs/data/index.html) includes it only from 2021.
+The national survey has asked this question since 2015. In 2021, the CDC added new answer options, so the results before and after that change are not directly comparable.
 
-The following figure shows the percentages of students in each group who reported persistent sadness and suicidal thoughts.
+The following figure shows the percentages of students in each group who reported persistent sadness and suicidal thoughts. The gap in the lines marks the change in the question.
 
-![Sadness and considering suicide, by sexual identity, 2021–2025](../figures/f4_identity.png)
+![Sadness and considering suicide, by sexual identity, 2015–2025](../figures/f4_identity.png)
+
+Between 2015 and 2019, persistent sadness increased among heterosexual students, from 26% to 32%. The increase among LGBQ+ students, from 56% to 61%, is small enough that it could be due to chance.
 
 From 2023 to 2025, the percentages declined in both groups:
 
@@ -62,7 +67,7 @@ From 2023 to 2025, the percentages declined in both groups:
 
 The percent reporting a suicide attempt (not shown) also declined: from 20% to 13% among LGBQ+ students and from 6% to 4% among heterosexual students.
 
-The gap between LGBQ+ students and others has narrowed, but is still wide.
+The gap between LGBQ+ students and others has narrowed since 2021, but is still wide.
 LGBQ+ students report persistent sadness about twice as often as their classmates, and suicidal thoughts almost three times as often.
 
 ## Methods
